@@ -3,24 +3,22 @@
 @section('title', 'Daftar Kursus')
 
 @section('content')
+@php($isAdmin = auth()->check() && auth()->user()->isAdmin())
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
             <h1 class="h3 mb-1">Daftar Kursus</h1>
             <p class="text-muted mb-0">Data diambil dari MySQL melalui Eloquent.</p>
         </div>
-        <a href="{{ route('courses.create') }}" class="btn btn-primary">
-            + Tambah Kursus
-        </a>
+        @if ($isAdmin)
+            <a href="{{ route('courses.create') }}" class="btn btn-primary">+ Tambah Kursus</a>
+        @endif
     </div>
 
     @if (session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
+        <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    {{-- Form search + filter (GET, fallback tanpa JavaScript) --}}
     <form method="GET" action="{{ route('courses.index') }}" class="row g-2 mb-3">
         <div class="col-md-6">
             <input type="search" id="live-search" name="q" value="{{ $search }}"
@@ -46,13 +44,8 @@
                 <table class="table table-striped mb-0">
                     <thead>
                         <tr>
-                            <th>Kode</th>
-                            <th>Nama</th>
-                            <th>Biaya</th>
-                            <th>Kuota</th>
-                            <th>Mulai</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
+                            <th>Kode</th><th>Nama</th><th>Biaya</th><th>Kuota</th>
+                            <th>Mulai</th><th>Status</th><th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -69,16 +62,17 @@
                                         <a href="{{ route('courses.show', $course) }}"
                                            class="btn btn-sm btn-outline-primary">Detail</a>
 
-                                        <a href="{{ route('courses.edit', $course) }}"
-                                           class="btn btn-sm btn-outline-warning">Edit</a>
+                                        @if ($isAdmin)
+                                            <a href="{{ route('courses.edit', $course) }}"
+                                               class="btn btn-sm btn-outline-warning">Edit</a>
 
-                                        <form method="POST"
-                                              action="{{ route('courses.destroy', $course) }}"
-                                              onsubmit="return confirm('Hapus kursus ini?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
-                                        </form>
+                                            <form method="POST" action="{{ route('courses.destroy', $course) }}"
+                                                  onsubmit="return confirm('Hapus kursus ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
+                                            </form>
+                                        @endif
                                     </div>
                                 </td>
                             </tr>
@@ -95,7 +89,6 @@
         </div>
     </div>
 
-    {{-- Pagination: q dan status dipertahankan oleh withQueryString() di controller --}}
     <div class="mt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
         <small class="text-muted">
             Menampilkan {{ $courses->firstItem() ?? 0 }}-{{ $courses->lastItem() ?? 0 }}

@@ -23,6 +23,9 @@
                         <th>Course</th>
                         <th>Status</th>
                         <th>Tanggal</th>
+                        @if (auth()->user()->isAdmin())
+                            <th>Aksi</th>
+                        @endif
                     </tr>
                 </thead>
                 <tbody>
@@ -34,9 +37,21 @@
                             <td>{{ $enrollment->course->code }} - {{ $enrollment->course->name }}</td>
                             <td><span class="badge text-bg-warning">{{ $enrollment->status }}</span></td>
                             <td>{{ $enrollment->created_at->format('d M Y') }}</td>
+                            @if (auth()->user()->isAdmin())
+                                <td>
+                                    <form method="POST" action="{{ route('enrollments.destroy', $enrollment) }}"
+                                          onsubmit="return confirm('Hapus enrollment ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-sm btn-outline-danger">Hapus</button>
+                                    </form>
+                                </td>
+                            @endif
                         </tr>
                     @empty
-                        <tr><td colspan="6" class="text-center text-secondary">Belum ada data enrollment.</td></tr>
+                        <tr>
+                            <td colspan="7" class="text-center text-secondary">Belum ada data enrollment.</td>
+                        </tr>
                     @endforelse
                 </tbody>
             </table>

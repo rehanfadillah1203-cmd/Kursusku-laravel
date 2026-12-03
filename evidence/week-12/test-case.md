@@ -17,7 +17,7 @@ Jumlah enrollment yang terhubung: 1 record.
 ### Aksi pengujian
 
 ```php
-App\Models\Course::find(11)->delete();
+App\Models\paticipant::find(11)->delete();
 ```
 
 ### Hasil setelah penghapusan

@@ -11,28 +11,31 @@
         <div class="collapse navbar-collapse" id="mainNavbar">
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('home') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('home') }}">
-                        Beranda
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('home') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('home') }}">Beranda</a>
                 </li>
-
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('courses.*') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('courses.index') }}">
-                        Kursus
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('courses.*') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('courses.index') }}">Kursus</a>
                 </li>
-
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('enrollments.*') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('enrollments.create') }}">
-                        Pendaftaran
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('registration.*') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('registration.create') }}">Pendaftaran</a>
                 </li>
 
                 @auth
+                    @if (auth()->user()->isAdmin() || auth()->user()->isOperator())
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('enrollments.*') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('enrollments.index') }}">Enrollment</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('participants.*') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('participants.index') }}">Peserta</a>
+                        </li>
+                    @endif
+                    @if (auth()->user()->isAdmin())
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('users.*') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('users.index') }}">Akun</a>
+                        </li>
+                    @endif
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('dashboard') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('dashboard') }}">
-                            Profil Saya
-                        </a>
+                        <a class="nav-link {{ request()->routeIs('dashboard') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('dashboard') }}">Profil Saya</a>
                     </li>
                     <li class="nav-item">
                         <form method="POST" action="{{ route('logout') }}" class="m-0">
@@ -44,9 +47,7 @@
                     </li>
                 @else
                     <li class="nav-item">
-                        <a class="btn btn-warning btn-sm fw-semibold {{ request()->routeIs('login') ? 'active' : '' }}" href="{{ route('login') }}">
-                            Login
-                        </a>
+                        <a class="btn btn-warning btn-sm fw-semibold" href="{{ route('login') }}">Login</a>
                     </li>
                 @endauth
             </ul>
