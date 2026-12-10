@@ -8,10 +8,13 @@
 @endif
 
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
-    <div>
-        <span class="eyebrow">DETAIL KURSUS</span>
-        <h1 class="h2 mb-1">{{ $course->name }}</h1>
-        <p class="text-secondary mb-0">{{ $course->code }}</p>
+    <div class="d-flex align-items-center gap-3">
+        @include('courses._logo', ['course' => $course])
+        <div>
+            <span class="eyebrow">DETAIL KURSUS</span>
+            <h1 class="h2 mb-1">{{ $course->name }}</h1>
+            <p class="text-secondary mb-0">{{ $course->code }}</p>
+        </div>
     </div>
     <div class="d-flex gap-2">
         <a href="{{ route('courses.index') }}" class="btn btn-outline-secondary">Kembali</a>

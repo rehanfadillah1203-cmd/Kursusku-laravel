@@ -146,6 +146,35 @@ section.py-5 {
     box-shadow: 0 8px 20px rgba(59, 47, 11, 0.15) !important;
 }
 
+.course-logo {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    box-shadow: inset 0 0 0 1px rgba(43, 33, 6, 0.12);
+}
+
+.course-logo svg {
+    width: 34px;
+    height: 34px;
+}
+
+.course-logo__image {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.course-logo--0 { background: #ffe08a; color: #493606; }
+.course-logo--1 { background: #d7edc2; color: #28431f; }
+.course-logo--2 { background: #d8e9ff; color: #24446a; }
+.course-logo--3 { background: #f5d6e5; color: #612b49; }
+.course-logo--4 { background: #d9e9df; color: #28523a; }
+.course-logo--5 { background: #eadfff; color: #48356d; }
+
 .seat-badge {
     background: var(--pp-yellow-soft);
     color: var(--pp-brown);

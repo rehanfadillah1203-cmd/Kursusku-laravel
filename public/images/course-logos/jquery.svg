@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill="none" stroke="#0769ad" stroke-linecap="round" stroke-width="5" d="M11 20c-5 15 3 28 17 31 9 2 18-1 25-8"/>
+  <path fill="#0769ad" d="m47 38 12 3-8 9z"/>
+  <text x="15" y="32" fill="#0769ad" font-family="Arial,sans-serif" font-size="12" font-style="italic" font-weight="700">jQ</text>
+  <text x="18" y="44" fill="#0769ad" font-family="Arial,sans-serif" font-size="8" font-style="italic" font-weight="700">uery</text>
+</svg>

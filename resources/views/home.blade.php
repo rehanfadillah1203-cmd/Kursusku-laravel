@@ -33,4 +33,10 @@
         </div>
     </div>
 </section>
+
+@if ($isStaff)
+    <section class="mt-4">
+        @include('analytics.dashboard', ['filterAction' => route('home')])
+    </section>
+@endif
 @endsection

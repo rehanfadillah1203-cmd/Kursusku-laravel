@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuditLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -24,8 +25,12 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+            AuditLog::record('login', null, 'Login berhasil: ' . Auth::user()->email);
+
             return redirect()->intended(route('dashboard'));
         }
+
+        AuditLog::record('login_failed', null, 'Login gagal: ' . $request->input('email'));
 
         return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
     }
@@ -37,6 +42,8 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
+        AuditLog::record('logout', null, 'Logout: ' . Auth::user()?->email);
+
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

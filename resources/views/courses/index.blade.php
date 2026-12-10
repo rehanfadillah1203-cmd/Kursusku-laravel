@@ -5,14 +5,22 @@
 @section('content')
 @php($isAdmin = auth()->check() && auth()->user()->isAdmin())
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <div>
             <h1 class="h3 mb-1">Daftar Kursus</h1>
             <p class="text-muted mb-0">Data diambil dari MySQL melalui Eloquent.</p>
         </div>
-        @if ($isAdmin)
-            <a href="{{ route('courses.create') }}" class="btn btn-primary">+ Tambah Kursus</a>
-        @endif
+        <div class="d-flex flex-wrap gap-2">
+            @if (auth()->check() && (auth()->user()->isAdmin() || auth()->user()->isOperator()))
+                <a href="{{ route('courses.export.csv', request()->only('q', 'status')) }}"
+                   class="btn btn-outline-success">Export CSV</a>
+                <a href="{{ route('courses.export.pdf', request()->only('q', 'status')) }}"
+                   class="btn btn-outline-danger">Export PDF</a>
+            @endif
+            @if ($isAdmin)
+                <a href="{{ route('courses.create') }}" class="btn btn-primary">+ Tambah Kursus</a>
+            @endif
+        </div>
     </div>
 
     @if (session('success'))
@@ -44,13 +52,14 @@
                 <table class="table table-striped mb-0">
                     <thead>
                         <tr>
-                            <th>Kode</th><th>Nama</th><th>Biaya</th><th>Kuota</th>
+                            <th>Logo</th><th>Kode</th><th>Nama</th><th>Biaya</th><th>Kuota</th>
                             <th>Mulai</th><th>Status</th><th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($courses as $course)
                             <tr>
+                                <td>@include('courses._logo', ['course' => $course])</td>
                                 <td>{{ $course->code }}</td>
                                 <td>{{ $course->name }}</td>
                                 <td>Rp {{ number_format($course->fee, 0, ',', '.') }}</td>
@@ -78,7 +87,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center py-4 text-muted">
+                                <td colspan="8" class="text-center py-4 text-muted">
                                     Tidak ada kursus yang sesuai pencarian/filter.
                                 </td>
                             </tr>

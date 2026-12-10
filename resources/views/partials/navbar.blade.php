@@ -23,16 +23,16 @@
                 @auth
                     @if (auth()->user()->isAdmin() || auth()->user()->isOperator())
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('enrollments.*') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('enrollments.index') }}">Enrollment</a>
-                        </li>
+    <a class="nav-link {{ request()->routeIs('analytics.*') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('analytics.index') }}">Analytics</a>
+</li>
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('participants.*') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('participants.index') }}">Peserta</a>
                         </li>
                     @endif
                     @if (auth()->user()->isAdmin())
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('users.*') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('users.index') }}">Akun</a>
-                        </li>
+    <a class="nav-link {{ request()->routeIs('audit-logs.*') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('audit-logs.index') }}">Audit Log</a>
+</li>
                     @endif
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('dashboard') ? 'active fw-semibold text-warning' : '' }}" href="{{ route('dashboard') }}">Profil Saya</a>

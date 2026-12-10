@@ -4,7 +4,13 @@
 
 @section('content')
 <div class="card shadow-sm form-card">
-    <div class="card-header form-card-header"><h1 class="h4 mb-0">Data Participant</h1></div>
+    <div class="card-header form-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h1 class="h4 mb-0">Data Participant</h1>
+        <div class="d-flex gap-2">
+            <a href="{{ route('participants.export.csv') }}" class="btn btn-sm btn-outline-success">Export CSV</a>
+            <a href="{{ route('participants.export.pdf') }}" class="btn btn-sm btn-outline-danger">Export PDF</a>
+        </div>
+    </div>
     <div class="card-body">
         <div class="table-responsive">
             <table class="table table-striped align-middle mb-0">
